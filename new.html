@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Spectrum Credit | Elegant Careers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Modern, refined font pairing: Sora for headings, Inter for body (ultra-legible) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Brand identity: deep blue #05126A + pure white + elegant minimalism */
+    :root {
+      --brand-deep: #05126A;        /* primary — trust, authority, elegance */
+      --brand-soft: #1a2a6e;
+      --brand-glow: rgba(5, 18, 106, 0.06);
+      --white-pure: #FFFFFF;
+      --off-white: #FBFCFE;
+      --gray-50: #F8FAFE;
+      --gray-100: #F0F3F9;
+      --gray-200: #E4E9F2;
+      --gray-600: #5C6F87;
+      --gray-700: #2D3A4F;
+      --ink: #1C2A3E;
+      --border-light: rgba(5, 18, 106, 0.12);
+      --shadow-sm: 0 6px 14px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(5, 18, 106, 0.03);
+      --shadow-elegant: 0 20px 35px -12px rgba(5, 18, 106, 0.12), 0 1px 2px rgba(0,0,0,0.02);
+      --shadow-hover: 0 30px 40px -18px rgba(5, 18, 106, 0.2);
+      --radius-card: 28px;
+      --radius-pill: 100px;
+      --transition: all 0.25s ease;
+    }
+
+    body {
+      background: var(--off-white);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .brand, .heading-font {
+      font-family: 'Sora', sans-serif;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Navigation - clean, glass-like */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .site-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+      color: var(--gray-700);
+      transition: var(--transition);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      background: var(--brand-glow);
+      color: var(--brand-deep);
+    }
+
+    /* Hero panel - minimalist & elegant */
+    .hero-section {
+      padding: 0 0 32px;
+      width: 100%;
+    }
+
+    .hero-section .container {
+      max-width: none;
+      padding: 0;
+    }
+
+    .hero-panel {
+      background: var(--brand-deep);
+      border-radius: 0;
+      min-height: calc(100vh - 80px);
+      box-shadow: none;
+      border: 0;
+      position: relative;
+      overflow: hidden;
+      color: var(--white-pure);
+    }
+
+    .hero-panel::after {
+      content: none;
+    }
+
+    .hero-carousel,
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(0.95) contrast(1.04);
+    }
+
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5, 18, 106, 0.76) 0%, rgba(5, 18, 106, 0.48) 42%, rgba(5, 18, 106, 0.08) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.24) 100%);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      min-height: calc(100vh - 80px);
+      margin: 0 auto;
+      padding: 72px 28px;
+      width: min(100%, 1280px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-glow);
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: var(--brand-deep);
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--brand-deep);
+      max-width: 85%;
+    }
+
+    .hero-content h1 {
+      color: var(--white-pure);
+      max-width: 680px;
+    }
+
+    .hero-text {
+      font-size: 1.1rem;
+      color: var(--gray-600);
+      max-width: 580px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .hero-content .hero-text {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 650px;
+    }
+
+    .hero-content .btn-secondary {
+      border-color: rgba(255, 255, 255, 0.46);
+      color: var(--white-pure);
+    }
+
+    .hero-content .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 100px;
+      padding: 14px 32px;
+      font-weight: 600;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--brand-deep);
+      color: white;
+      box-shadow: 0 8px 18px -6px rgba(5, 18, 106, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #071b82;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px -10px rgba(5, 18, 106, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--ink-soft);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(5, 18, 106, 0.04);
+      border-color: var(--brand-deep);
+      color: var(--brand-deep);
+    }
+
+    /* section headings */
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      color: var(--brand-deep);
+    }
+
+    .section-head p {
+      color: var(--gray-600);
+      margin-top: 8px;
+    }
+
+    /* job cards - minimal, airy */
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 28px;
+    }
+
+    .job-card {
+      background: var(--white-pure);
+      border-radius: 28px;
+      padding: 28px;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(5, 18, 106, 0.2);
+    }
+
+    .job-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brand-deep);
+      margin-bottom: 12px;
+    }
+
+    .job-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    .job-meta i {
+      margin-right: 5px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--gray-100);
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    .pill.urgent {
+      background: rgba(5, 18, 106, 0.08);
+      color: var(--brand-deep);
+    }
+
+    .job-desc {
+      color: var(--gray-600);
+      margin: 18px 0 22px;
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .apply-link {
+      font-weight: 600;
+      color: var(--brand-deep);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .apply-link:hover {
+      gap: 12px;
+      color: #071b82;
+    }
+
+    /* split layout for apply section */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      margin: 48px 0 40px;
+    }
+
+    .culture-card, .form-card {
+      background: var(--white-pure);
+      border-radius: 32px;
+      padding: 36px;
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .bullet {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .bullet-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--brand-glow);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-deep);
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .bullet h4 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .bullet p {
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* form styling - minimalist elegance */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      display: block;
+      color: var(--gray-700);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      background: var(--white-pure);
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand-deep);
+      box-shadow: 0 0 0 3px rgba(5, 18, 106, 0.1);
+    }
+
+    .input-prefix {
+      position: relative;
+    }
+
+    .input-prefix span {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brand-deep);
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .input-prefix input {
+      padding-left: 64px;
+    }
+
+    .upload-area {
+      border: 1px dashed rgba(5, 18, 106, 0.3);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      background: var(--gray-50);
+      margin-top: 6px;
+    }
+
+    .upload-area label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      padding: 10px 24px;
+      border-radius: 60px;
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--brand-deep);
+      margin-bottom: 10px;
+    }
+
+    .upload-area input {
+      display: none;
+    }
+
+    .file-name {
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+
+    .consent {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .consent input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand-deep);
+    }
+
+    .form-message {
+      margin-top: 16px;
+      font-size: 0.85rem;
+    }
+
+    .success-card {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .success-mark {
+      width: 72px;
+      height: 72px;
+      background: rgba(5, 18, 106, 0.08);
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--brand-deep);
+      font-size: 2rem;
+    }
+
+    .footer {
+      margin-top: 70px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border-light);
+      color: var(--gray-600);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        max-width: 100%;
+      }
+      .hero-panel {
+        min-height: 680px;
+      }
+      .hero-content {
+        min-height: 680px;
+        padding: 48px 28px;
+      }
+      .hero-slide img {
+        object-position: 64% center;
+      }
+      .hero-slide::after {
+        background:
+          linear-gradient(180deg, rgba(5, 18, 106, 0.78) 0%, rgba(5, 18, 106, 0.56) 58%, rgba(5, 18, 106, 0.22) 100%),
+          linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.04) 100%);
+      }
+    }
+    @media (max-width: 640px) {
+      .site-nav-inner {
+        flex-direction: column;
+        padding: 16px 0;
+      }
+      .job-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container site-nav-inner">
+    <a href="#" class="brand">
+      <img src="./logo.png" alt="Spectrum Credit" class="brand-logo">
+    </a>
+    <div class="nav-links">
+      <a href="#open-roles">Opportunities</a>
+      <a href="#apply-section">Apply</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="hero-section">
+    <div class="container">
+      <div class="hero-panel">
+        <div class="hero-carousel" aria-roledescription="carousel" aria-label="Spectrum Credit careers">
+          <div class="hero-slide" aria-label="Grow with Purpose. Lead with Impact">
+            <img src="./slidingimage.jpg" alt="Professional woman holding a laptop outside a modern office building">
+          </div>
+        </div>
+        <div class="hero-content">
+          <div class="eyebrow"><i class=""></i> There When you Need Us!  </div>
+          <h1>Grow with Purpose. Lead with Impact</h1>
+          <div class="hero-text">At Spectrum Credit, we are more than a financial services provider&mdash;we are a purpose-driven organisation committed to empowering people, businesses, and communities across Zambia. We exist to drive financial inclusion, providing accessible and innovative financial solutions that enable growth, opportunity, and success.</div>
+          <div class="hero-actions">
+            <a href="#open-roles" class="btn btn-primary">View openings <i class=""></i></a>
+            <a href="#apply-section" class="btn btn-secondary">Apply directly <i class=""></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Open Roles Section -->
+  <div class="container" id="open-roles">
+    <div class="section-head">
+      <h2>Current opportunities</h2>
+      <p>Roles crafted for growth, ownership, and real contribution.</p>
+    </div>
+    <div id="jobsGrid" class="job-grid"></div>
+  </div>
+
+  <!-- Apply + Culture split -->
+  <div class="container" id="apply-section">
+    <div class="split-layout">
+      <div class="culture-card">
+        <div class="eyebrow" style="margin-bottom: 12px;"><i class="bi bi-people"></i> why work with us?</div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 16px;">A Purpose That Matters</h2>
+        <p class="hero-text" style="margin-bottom: 0;">At the heart of Spectrum Credit is a clear mission: to provide accessible and innovative financial solutions that empower individuals and businesses. When you join us, you become part of a team that is transforming lives through financial inclusion, supporting entrepreneurs and small businesses, and contributing to Zambia's economic growth.</p>
+        <div class="bullet-list">
+          <div class="bullet">
+            <div class="bullet-icon"><i class="bi bi-heart"></i></div>
+            <div><h4>A Culture That Enables You to Thrive</h4><p>We are intentional about building a workplace where our people feel valued and heard, are supported to grow and succeed, and work in an environment of trust, accountability, and collaboration.</p></div>
+          </div>
+          <div class="bullet">
+            <div class="bullet-icon"><i class="bi bi-people"></i></div>
+            <div><h4>Teamwork, Transparency, and Recognition</h4><p>Our culture promotes strong teamwork and cross-functional collaboration, open communication and transparency, and recognition and celebration of performance.</p></div>
+          </div>
+          <div class="bullet">
+            <div class="bullet-icon"><i class="bi bi-bar-chart-steps"></i></div>
+            <div><h4>Growth &amp; Development Opportunities</h4><p>We invest in continuous learning and development programmes, leadership development, career progression pathways, and exposure to diverse roles and business challenges. At Spectrum, your growth is part of our strategy.</p></div>
+          </div>
+          <div class="bullet">
+            <div class="bullet-icon"><i class="bi bi-lightbulb"></i></div>
+            <div><h4>Clear Expectations and Continuous Improvement</h4><p>We believe in setting clear expectations, celebrating the wins, encouraging innovation, and continuous improvement.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" id="applicationCard">
+        <div id="formShell">
+          <div class="eyebrow"><i class="bi bi-pen"></i> submit your application</div>
+          <h2 style="font-size: 1.7rem; margin: 16px 0 8px;">Apply in minutes</h2>
+          <p class="hero-text" style="margin-bottom: 24px;">Select a role, share your background, and we’ll get back to you swiftly.</p>
+          <form id="applicationForm">
+            <div class="form-grid">
+              <div class="form-group"><label>Full name</label><input id="fullName" required placeholder="e.g. Alicia Ndlovu"></div>
+              <div class="form-group"><label>Email</label><input id="email" type="email" required placeholder="hello@spectrum.com"></div>
+              <div class="form-group"><label>Phone</label><input id="phone" required placeholder="+260 97 123 4567"></div>
+              <div class="form-group"><label>Position</label><select id="jobId" required><option value="">Select a role</option></select></div>
+              <div class="form-group">
+                <label for="salaryExpectation">Could you please share your salary expectations for this position?</label>
+                <div class="input-prefix">
+                  <span>ZMW</span>
+                  <input id="salaryExpectation" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="e.g. 12000">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="noticePeriod">How much notice would you need to give your current employer if you were to accept this role?</label>
+                <select id="noticePeriod" required>
+                  <option value="">Select notice period</option>
+                  <option value="Immediately">Immediately</option>
+                  <option value="2 Weeks">2 Weeks</option>
+                  <option value="1 Month">1 Month</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Why Spectrum? (optional)</label><textarea id="motivation" rows="3" placeholder="I’d love to contribute because..."></textarea></div>
+            <div class="upload-area">
+              <label for="cv"><i class="bi bi-cloud-upload"></i> Upload CV (PDF/DOC)</label>
+              <input id="cv" type="file" accept=".pdf,.doc,.docx" required>
+              <div class="file-name" id="fileName">No file chosen</div>
+            </div>
+            <div class="consent">
+              <input type="checkbox" id="consentGiven" required>
+              <label for="consentGiven" style="margin:0; font-weight:normal;">I consent to Spectrum Credit processing my application data for recruitment.</label>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%; justify-content:center;">Submit application</button>
+            <div id="formMessage" class="form-message"></div>
+          </form>
+        </div>
+        <div id="successState" class="success-card" style="display: none;">
+          <div class="success-mark"><i class="bi bi-check-lg"></i></div>
+          <h3>Thank you, application received.</h3>
+          <p style="color: var(--gray-600); margin: 12px 0 20px;">Your profile has been saved. Our team will review it soon.</p>
+          <button class="btn btn-secondary" id="applyAgainBtn">Submit another application</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div>© 2025 Spectrum Credit<i class="" style="color: #05126A;"></i></div>
+  </div>
+</footer>
+
+<script>
+  // Job listings data (elegant, relevant roles)
+  const JOBS = [
+    { id: "job_1", title: "Credit Risk Analyst", type: "Full-time · Hybrid", location: "Lusaka / Remote", description: "Analyze credit portfolios, improve underwriting models, and collaborate with product teams.", urgent: true, department: "Risk" },
+    { id: "job_2", title: "Customer Success Lead", type: "Full-time · On-site", location: "Lusaka", description: "Lead support operations, design client journeys, and shape service excellence.", urgent: false, department: "Operations" },
+    { id: "job_3", title: "Lending Operations Specialist", type: "Full-time · Hybrid", location: "Ndola / Remote", description: "Manage loan disbursements, optimize workflows, and ensure regulatory alignment.", urgent: true, department: "Lending" }
+  ];
+
+  function renderJobs() {
+    const grid = document.getElementById('jobsGrid');
+    if (!grid) return;
+    grid.innerHTML = JOBS.map(job => `
+      <div class="job-card">
+        <div class="job-title">${escapeHtml(job.title)}</div>
+        <div class="job-meta">
+          <span><i class="bi bi-briefcase"></i> ${job.type}</span>
+          <span><i class="bi bi-geo-alt"></i> ${job.location}</span>
+        </div>
+        <div class="badge-row" style="display: flex; gap: 8px; margin-bottom: 8px;">
+          ${job.urgent ? '<span class="pill urgent"><i class="bi bi-lightning-charge"></i> Urgent hire</span>' : '<span class="pill"><i class="bi bi-calendar-week"></i> Open</span>'}
+          <span class="pill">${job.department}</span>
+        </div>
+        <div class="job-desc">${escapeHtml(job.description)}</div>
+        <a href="#apply-section" class="apply-link" data-job-id="${job.id}" data-job-title="${escapeHtml(job.title)}">Apply for this role <i class="bi bi-arrow-right-short"></i></a>
+      </div>
+    `).join('');
+
+    // Attach click handlers to "apply for this role" links to prefill select dropdown
+    document.querySelectorAll('.apply-link[data-job-id]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const jobTitle = link.getAttribute('data-job-title');
+        const jobSelect = document.getElementById('jobId');
+        if (jobSelect) {
+          for (let i = 0; i < jobSelect.options.length; i++) {
+            if (jobSelect.options[i].text === jobTitle) {
+              jobSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        document.getElementById('apply-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
+
+  function populateJobSelect() {
+    const selectEl = document.getElementById('jobId');
+    if (!selectEl) return;
+    selectEl.innerHTML = '<option value="">Select a role</option>' + 
+      JOBS.map(job => `<option value="${job.id}">${escapeHtml(job.title)}</option>`).join('');
+  }
+
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m === '&') return '&amp;'; if(m === '<') return '&lt;'; if(m === '>') return '&gt;'; return m;}); }
+
+  // File name display
+  const fileInput = document.getElementById('cv');
+  const fileNameSpan = document.getElementById('fileName');
+  if (fileInput) {
+    fileInput.addEventListener('change', (e) => {
+      if (fileInput.files.length) fileNameSpan.innerText = fileInput.files[0].name;
+      else fileNameSpan.innerText = 'No file selected yet.';
+    });
+  }
+
+  // Application submission (localStorage demo with elegant simulated backend)
+  const form = document.getElementById('applicationForm');
+  const formShell = document.getElementById('formShell');
+  const successDiv = document.getElementById('successState');
+  const applyAgainBtn = document.getElementById('applyAgainBtn');
+  const formMessageDiv = document.getElementById('formMessage');
+
+  function resetFormToOriginal() {
+    if (formShell) formShell.style.display = 'block';
+    if (successDiv) successDiv.style.display = 'none';
+    if (form) form.reset();
+    if (fileNameSpan) fileNameSpan.innerText = 'No file selected yet.';
+    if (formMessageDiv) formMessageDiv.innerHTML = '';
+    // reinitialize file display
+    if (fileInput) fileInput.value = '';
+  }
+
+  if (applyAgainBtn) {
+    applyAgainBtn.addEventListener('click', () => {
+      resetFormToOriginal();
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName')?.value.trim();
+      const email = document.getElementById('email')?.value.trim();
+      const phone = document.getElementById('phone')?.value.trim();
+      const jobId = document.getElementById('jobId')?.value;
+      const salaryExpectationValue = document.getElementById('salaryExpectation')?.value;
+      const noticePeriod = document.getElementById('noticePeriod')?.value;
+      const motivation = document.getElementById('motivation')?.value;
+      const consent = document.getElementById('consentGiven')?.checked;
+      const cvFile = document.getElementById('cv')?.files[0];
+      const salaryExpectation = salaryExpectationValue ? Number(salaryExpectationValue) : NaN;
+
+      if (!fullName || !email || !phone || !jobId || !noticePeriod || !consent || !Number.isFinite(salaryExpectation) || salaryExpectation < 0) {
+        if (formMessageDiv) formMessageDiv.innerHTML = '<span style="color:#b33;">Please fill all required fields and consent.</span>';
+        return;
+      }
+      if (!cvFile) {
+        if (formMessageDiv) formMessageDiv.innerHTML = '<span style="color:#b33;">Please upload your CV (PDF/DOC).</span>';
+        return;
+      }
+      const selectedJob = JOBS.find(j => j.id === jobId);
+      // Simulate storing application (backend simulation)
+      const applicationRecord = {
+        id: Date.now(),
+        fullName, email, phone, jobTitle: selectedJob?.title || jobId,
+        salaryExpectation,
+        salaryExpectationDisplay: `ZMW ${salaryExpectation.toLocaleString('en-ZM', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`,
+        noticePeriod,
+        motivation, timestamp: new Date().toISOString(),
+        fileName: cvFile.name
+      };
+      // store in localStorage to emulate backend persistence
+      let apps = JSON.parse(localStorage.getItem('spectrum_applications') || '[]');
+      apps.push(applicationRecord);
+      localStorage.setItem('spectrum_applications', JSON.stringify(apps));
+      
+      // show success & hide form
+      if (formShell) formShell.style.display = 'none';
+      if (successDiv) successDiv.style.display = 'block';
+      if (formMessageDiv) formMessageDiv.innerHTML = '';
+      // reset file input value after success (optional)
+      if (fileInput) fileInput.value = '';
+      // scroll to see success message
+      successDiv?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  renderJobs();
+  populateJobSelect();
+  // ensure success state hidden initially
+  if (successDiv) successDiv.style.display = 'none';
+  if (formShell) formShell.style.display = 'block';
+</script>
+</body>
+</html>
